@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The FilmBee Organization</title>
+    <meta name="description" content="FilmBee: The ultimate entertainment ecosystem. 1M+ users, high-speed bots, and developer tools.">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="media/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="media/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="media/favicon/favicon-16x16.png">
+    <link rel="manifest" href="media/favicon/site.webmanifest">
+    <link rel="shortcut icon" href="media/favicon/favicon.ico">
+    <meta name="theme-color" content="#050505">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bee: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        vip: {
+                            500: '#8b5cf6',
+                        },
+                        dark: {
+                            950: '#050505',
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                        }
+                    },
+                    animation: {
+                        'cursor-blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #050505; cursor: default; }
+        
+        /* Global Mouse Glow */
+        #global-glow {
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(245, 158, 11, 0.07), transparent 40%);
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glass Utility */
+        .glass-panel {
+            background: rgba(23, 23, 23, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(245, 158, 11, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* Tech Card Specifics */
+        .tech-card {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .tech-card:hover {
+            border-color: rgba(59, 130, 246, 0.4); /* Blue glow for tech */
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body x-data="{ x: 0, y: 0 }" @mousemove="x = $event.clientX; y = $event.clientY" :style="`--x: ${x}px; --y: ${y}px`" class="text-gray-400 antialiased overflow-x-hidden">
+
+    <div id="global-glow"></div>
+
+    <div class="fixed inset-0 opacity-[0.03] pointer-events-none z-0" style="background-image: url('https://grainy-gradients.vercel.app/noise.svg');"></div>
+
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-dark-950/80 backdrop-blur-xl transition-all duration-300" 
+         x-data="{ scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 20)"
+         :class="{ 'border-bee-500/20': scrolled }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between mx-auto p-4">
+                <a href="#" class="flex items-center space-x-3 group">
+                    <img src="media/logo.png" class="h-8 w-auto group-hover:rotate-12 transition-transform duration-300" alt="Logo">
+                    <span class="self-center text-xl font-display font-bold whitespace-nowrap text-white">FilmBee<span class="text-bee-500">.</span></span>
+                </a>
+                <div class="hidden md:block">
+                    <ul class="font-medium flex space-x-8">
+                        <li><a href="#ecosystem" class="text-sm hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#tech" class="text-sm hover:text-white transition-colors">Developers</a></li>
+                        <li><a href="https://link.filmbee.workers.dev/support" class="text-sm px-4 py-2 rounded-full border border-bee-500/30 text-bee-500 hover:bg-bee-500 hover:text-black transition-all">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden z-10">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-bee-500/10 rounded-full blur-[100px] transition-transform duration-100 ease-out" :style="`transform: translate(${x * -0.02}px, ${y * -0.02}px)`"></div>
+            <div class="absolute bottom-1/4 right-1/3 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px] transition-transform duration-100 ease-out" :style="`transform: translate(${x * 0.02}px, ${y * 0.02}px)`"></div>
+        </div>
+
+        <div class="text-center px-4 max-w-4xl mx-auto relative z-20">
+            <div class="mb-8 flex justify-center reveal active">
+                <a href="https://t.me/FilmBee_Support" target="_blank" class="group flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-bee-500/50 transition-all cursor-pointer">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-gray-300 group-hover:text-white">System Operational</span>
+                </a>
+            </div>
+            
+            <div x-data="{ 
+                text: '', 
+                textArray: ['Cinema.', 'Series.', 'Entertainment.'], 
+                typeSpeed: 100, 
+                deleteSpeed: 50, 
+                waitSpeed: 2000, 
+                arrayIndex: 0, 
+                charIndex: 0, 
+                isDeleting: false,
+                type() {
+                    const current = this.arrayIndex % this.textArray.length;
+                    const fullText = this.textArray[current];
+                    
+                    if(this.isDeleting) {
+                        this.text = fullText.substring(0, this.charIndex - 1);
+                        this.charIndex--;
+                    } else {
+                        this.text = fullText.substring(0, this.charIndex + 1);
+                        this.charIndex++;
+                    }
+
+                    let typeSpeed = this.typeSpeed;
+                    if(this.isDeleting) typeSpeed /= 2;
+
+                    if(!this.isDeleting && this.text === fullText) {
+                        typeSpeed = this.waitSpeed;
+                        this.isDeleting = true;
+                    } else if(this.isDeleting && this.text === '') {
+                        this.isDeleting = false;
+                        this.arrayIndex++;
+                        typeSpeed = 500;
+                    }
+
+                    setTimeout(() => this.type(), typeSpeed);
+                }
+            }" x-init="type()" class="h-20 md:h-32 mb-4 reveal active">
+                <h1 class="font-display text-6xl md:text-8xl font-bold text-white tracking-tighter">
+                    Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-bee-400 to-bee-600" x-text="text"></span><span class="animate-cursor-blink text-bee-500">|</span>
+                </h1>
+            </div>
+
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10 reveal active delay-100">
+                FilmBee connects you to <strong class="text-white">2 million+ titles</strong> directly on Telegram. 
+                No buffering. No aggressive ads. Just the content you love, instantly delivered.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal active delay-200">
+                <a href="https://link.filmbee.workers.dev/bot" class="group relative px-8 py-4 bg-white text-dark-950 font-bold text-lg rounded-full overflow-hidden transition-all hover:bg-bee-400">
+                    <span class="relative flex items-center gap-2">
+                        Get Started
+                        <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </span>
+                </a>
+                <a href="#ecosystem" class="px-8 py-4 text-white hover:text-bee-400 font-medium transition-colors">
+                    View Features
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <section id="ecosystem" class="relative z-10 py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-12 border-b border-white/5 pb-6 reveal">
+            <h2 class="font-display text-3xl md:text-5xl font-bold text-white">The Hub</h2>
+            <span class="text-bee-500 font-mono text-sm hidden md:inline-block">/// ACCESS GRANTED</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-8 glass-panel rounded-3xl p-8 md:p-12 relative overflow-hidden group reveal delay-100">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-bee-500/10 rounded-full blur-[80px] group-hover:bg-bee-500/20 transition-all duration-500"></div>
+                <div class="relative z-10">
+                    <div class="inline-block p-3 rounded-xl bg-bee-500/10 text-bee-500 mb-6">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3 class="font-display text-4xl font-bold text-white mb-4">FilmBee Bot</h3>
+                    <p class="text-lg text-gray-400 mb-8 max-w-lg">
+                        The engine that powers it all. Type a name, get the file. Supports 480p, 720p, 1080p, and 4K HDR.
+                    </p>
+                    <a href="https://link.filmbee.workers.dev/bot" class="inline-flex items-center gap-2 text-white font-bold border-b border-bee-500 pb-1 hover:text-bee-400 transition-colors">
+                        Launch Bot <span class="text-xl">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 glass-panel rounded-3xl p-8 flex flex-col justify-between group reveal delay-200">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="p-3 rounded-xl bg-purple-500/10 text-purple-400">
+                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <span class="text-xs font-bold bg-white/10 px-2 py-1 rounded text-white">RECOMMENDED</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white mb-2">Premium</h3>
+                    <p class="text-sm text-gray-400 mb-4">Remove ads. Skip queues. Private cloud storage.</p>
+                </div>
+                <a href="https://link.filmbee.workers.dev/support" class="w-full py-3 bg-white/5 hover:bg-white/10 text-center rounded-lg text-white font-bold transition-all border border-white/5">
+                    Upgrade Now
+                </a>
+            </div>
+
+            <div class="md:col-span-12 glass-panel rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 group hover:border-vip-500/40 reveal delay-300">
+                <div class="flex items-start gap-6">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-vip-500/20 to-pink-500/20 text-white font-bold text-2xl hidden md:flex">
+                        18+
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2 group-hover:text-vip-500 transition-colors">The VIP Lounge</h3>
+                        <p class="text-gray-400 max-w-2xl">
+                            A restricted area for uncensored content, web series, and exclusive requests. 
+                            <span class="text-gray-500 block mt-1 text-sm">Secure. Private. Discrete.</span>
+                        </p>
+                    </div>
+                </div>
+                <a href="https://link.filmbee.workers.dev/vip" class="shrink-0 px-8 py-3 rounded-lg border border-vip-500 text-vip-500 font-bold hover:bg-vip-500 hover:text-white transition-all shadow-lg shadow-vip-500/10">
+                    Enter Lounge
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="relative z-10 py-24 bg-dark-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <span class="text-blue-500 font-mono text-xs uppercase tracking-widest mb-2 block">/bin/utils</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white">Developer Suite</h2>
+                    <p class="text-gray-500 mt-2">Open source utilities built for the community.</p>
+                </div>
+                <a href="https://github.com/FilmBee/" class="text-gray-400 hover:text-white flex items-center gap-2 text-sm group font-mono">
+                    github.com/FilmBee <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <a href="https://dl.filmbeehub.workers.dev/" target="_blank" class="tech-card p-6 rounded-2xl group transition-all reveal delay-100 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-blue-500/10 text-blue-500 rounded-lg flex items-center justify-center font-bold text-xl">⚡</div>
+                        <span class="text-[10px] font-mono border border-blue-500/30 text-blue-400 px-2 py-1 rounded">v2.1.0</span>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-2">Fast Link Generator</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">
+                        Generate encrypted, resumable download links instantly. Bypasses speed throttles and provides a secure tunnel for file transfers.
+                    </p>
+                    <div class="border-t border-white/10 pt-4">
+                        <ul class="text-xs text-gray-500 font-mono space-y-1">
+                            <li>> AES-256 Encryption</li>
+                            <li>> Resumable Downloads</li>
+                            <li>> Auto-Expiry Links</li>
+                        </ul>
+                    </div>
+                </a>
+
+                <a href="https://ru.filmbeehub.workers.dev/" target="_blank" class="tech-card p-6 rounded-2xl group transition-all reveal delay-200 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-red-500/10 text-red-500 rounded-lg flex items-center justify-center font-bold text-xl">▶️</div>
+                        <span class="text-[10px] font-mono border border-red-500/30 text-red-400 px-2 py-1 rounded">Universal</span>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-2">Stream Extractor</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">
+                        A powerful scraping engine that extracts raw video streams (mp4/m3u8) from restricted platforms.
+                    </p>
+                    <div class="border-t border-white/10 pt-4">
+                        <ul class="text-xs text-gray-500 font-mono space-y-1">
+                            <li>> Supports: Rutube, OK.ru, VK</li>
+                            <li>> Direct Stream Access</li>
+                            <li>> No API Key Required</li>
+                        </ul>
+                    </div>
+                </a>
+
+                <a href="https://go.filmbeehub.workers.dev/" target="_blank" class="tech-card p-6 rounded-2xl group transition-all reveal delay-300 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-green-500/10 text-green-500 rounded-lg flex items-center justify-center font-bold text-xl">📂</div>
+                        <span class="text-[10px] font-mono border border-green-500/30 text-green-400 px-2 py-1 rounded">API Wrapper</span>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-2">GoFile Tools</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">
+                        Secure interface for GoFile uploads and management. Handles anonymity and ensures content retention policies are met.
+                    </p>
+                    <div class="border-t border-white/10 pt-4">
+                        <ul class="text-xs text-gray-500 font-mono space-y-1">
+                            <li>> Anonymous Uploads</li>
+                            <li>> Folder Management</li>
+                            <li>> High-Speed Mirroring</li>
+                        </ul>
+                    </div>
+                </a>
+
+                <a href="https://setupservice.pages.dev/" target="_blank" class="tech-card p-6 rounded-2xl group transition-all reveal delay-400 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-white/10 text-white rounded-lg flex items-center justify-center font-bold text-xl">⚙️</div>
+                        <span class="text-[10px] font-mono border border-white/30 text-gray-300 px-2 py-1 rounded">Linux</span>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-2">SystemD Generator</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">
+                        Automated creation of systemd service files. Deploy your bots and scripts to production servers in seconds.
+                    </p>
+                    <div class="border-t border-white/10 pt-4">
+                        <ul class="text-xs text-gray-500 font-mono space-y-1">
+                            <li>> .service File Creation</li>
+                            <li>> Auto-Restart Logic</li>
+                            <li>> Environment Config</li>
+                        </ul>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative z-10 py-12 border-t border-white/5 bg-dark-950 text-center md:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="opacity-50 hover:opacity-100 transition-opacity">
+                <img src="media/logo.png" class="h-6 w-auto grayscale inline-block mr-2" alt="Logo">
+                <span class="text-xs text-gray-500 font-mono">© 2025 FILMBEE. All Rights Reserved.</span>
+            </div>
+            
+            <a href="https://github.com/EithonX" target="_blank" class="flex items-center gap-2 group bg-white/5 px-4 py-2 rounded-full hover:bg-white/10 transition-all">
+                <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" class="w-5 h-5 invert opacity-60 group-hover:opacity-100">
+                <span class="text-xs font-bold text-gray-400 group-hover:text-white">Developer: EithonX</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
